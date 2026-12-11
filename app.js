@@ -3245,6 +3245,16 @@ function renderColaboradores(rhData) {
         : `Vales quinzenais e adiantamentos pagos no período`;
     }
 
+    const totalCardsHolerite = salBase + (heTotal + dsrVar) + (valeAlim + ajudaReemb) + (comissoes + gratificacoes + bonus) + adiantamento;
+    const totalBrutoHol = dadosRef.total_bruto || 0;
+    const totalCustoHol = dadosRef.total_custo || 0;
+    const elHolTotal = document.getElementById('rh-holerite-total-geral');
+    const elHolTotalSub = document.getElementById('rh-holerite-total-geral-sub');
+    if (elHolTotal) elHolTotal.innerText = formatBRL(totalCardsHolerite);
+    if (elHolTotalSub) {
+      elHolTotalSub.innerText = `Folha Bruta: ${formatBRL(totalBrutoHol)} • Custo c/ FGTS: ${formatBRL(totalCustoHol)}`;
+    }
+
     // Tabela Analítica de todas as rubricas do holerite (controlada pelo filtro #rh-filter-rubrica-grupo)
     const tbodyRub = document.getElementById('tbody-holerite-rubricas');
     const wrapRub = document.getElementById('rh-rubricas-table-wrap');
