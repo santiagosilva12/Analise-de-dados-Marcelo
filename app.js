@@ -3247,12 +3247,13 @@ function renderColaboradores(rhData) {
 
     const totalCardsHolerite = salBase + (heTotal + dsrVar) + (valeAlim + ajudaReemb) + (comissoes + gratificacoes + bonus) + adiantamento;
     const totalBrutoHol = dadosRef.total_bruto || 0;
+    const totalFgtsHol = dadosRef.total_fgts || 0;
     const totalCustoHol = dadosRef.total_custo || 0;
     const elHolTotal = document.getElementById('rh-holerite-total-geral');
     const elHolTotalSub = document.getElementById('rh-holerite-total-geral-sub');
-    if (elHolTotal) elHolTotal.innerText = formatBRL(totalCardsHolerite);
+    if (elHolTotal) elHolTotal.innerText = formatBRL(totalCustoHol);
     if (elHolTotalSub) {
-      elHolTotalSub.innerText = `Folha Bruta: ${formatBRL(totalBrutoHol)} • Custo c/ FGTS: ${formatBRL(totalCustoHol)}`;
+      elHolTotalSub.innerText = `Bruto: ${formatBRL(totalBrutoHol)} + FGTS: ${formatBRL(totalFgtsHol)} • 5 Cards: ${formatBRL(totalCardsHolerite)}`;
     }
 
     // Tabela Analítica de todas as rubricas do holerite (controlada pelo filtro #rh-filter-rubrica-grupo)
